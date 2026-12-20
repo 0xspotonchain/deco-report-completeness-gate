@@ -1,5 +1,13 @@
 name: test
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Cron attached: 10:50 scanner and 11:11 balance/sniper, GMT+7.
+    # GitHub cron is UTC, so these are 03:50 and 04:11 UTC.
+    - cron: '50 3 * * *'
+    - cron: '11 4 * * *'
 jobs:
   test:
     runs-on: ubuntu-latest
