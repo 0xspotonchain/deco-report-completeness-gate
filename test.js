@@ -1,0 +1,10 @@
+const assert = require('node:assert');
+const { checkReport } = require('./index.js');
+const good = { outcome: 'Published and verified live', evidence: ['https://github.com/0xspotonchain/deco-report-completeness-gate'], commits: ['f18fa85'], live: 'https://0xspotonchain.github.io/deco/' };
+assert.strictEqual(checkReport(good).pass, true);
+assert.strictEqual(checkReport({}).pass, false);
+assert.ok(checkReport({}).missing.includes('outcome'));
+assert.strictEqual(checkReport({ ...good, commits: ['not-a-hash'] }).pass, false);
+assert.strictEqual(checkReport({ ...good, outcome: 'TODO finish this later' }).pass, false);
+assert.strictEqual(checkReport({ ...good, live: 'not a url' }).pass, false);
+console.log('report-gate tests: 6/6 passed');
